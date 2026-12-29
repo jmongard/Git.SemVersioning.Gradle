@@ -26,6 +26,8 @@ abstract class PrintTask @Inject constructor(private val printout: () -> Any, de
     init {
         group = GitSemverPlugin.VERSIONING_GROUP
         description = desc
+        // The printout depends on Git state and configuration that Gradle does not track as task inputs.
+        outputs.upToDateWhen { false }
         if (reason.isNotEmpty()) {
             notCompatibleWithConfigurationCache(reason)
         }

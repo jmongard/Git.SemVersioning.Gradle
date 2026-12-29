@@ -117,6 +117,18 @@ class GitSemverPluginFunctionalTest {
         }
     }
 
+    @Test
+    fun updatesVersionFileWhenPreReleaseChanges() {
+        val projectDir = setupTestProject()
+        val file = tempDir.resolve("version.txt")
+
+        run(projectDir, null, ":printVersion", "--file", file.absolutePath, "-PdefaultPreRelease=ALPHA")
+        assertThat(file.readText()).contains("-ALPHA")
+
+        run(projectDir, null, ":printVersion", "--file", file.absolutePath, "-PdefaultPreRelease=BETA")
+        assertThat(file.readText()).contains("-BETA")
+    }
+
     private fun setupTestProject(): File {
         val semverSettings = """
             semver {
